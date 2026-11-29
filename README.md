@@ -10,6 +10,22 @@ Built with **Next.js 16, TypeScript, and PostgreSQL**. Being built in public: se
 
 > ⚠️ **A demo and learning project, not a live money service.** It runs on test and sandbox payment keys only. Collecting and holding other people's savings for real needs a licence from the Bank of Ghana.
 
+## Screenshots
+
+From the seeded demo group, on the built-in test provider.
+
+**A member pays in.** Akosua paid her GH₵ 50 by MoMo; Yaw and Ama paid cash.
+
+<img src="docs/screenshots/round-3-of-5-paid.png" alt="Berekum Market Women, cycle 1: round 1 shows 3 of 5 paid, Akosua by MoMo and Yaw and Ama in cash" width="720">
+
+**The pot is full, but the send is refused.** Most of it was paid in cash, so only GH₵ 50 is at the provider. Susu won't send money the provider doesn't hold.
+
+<img src="docs/screenshots/payout-refused.png" alt="Round 1 is full at GH₵ 250. Sending it by MoMo is refused: only GH₵ 50.00 is available at the provider" width="720">
+
+**After the cash deposit and the payout, the books balance.** Every account is back to zero and reconciliation agrees with the provider.
+
+<img src="docs/screenshots/ledger-balanced.png" alt="Ledger page: every balance is GH₵ 0.00, and reconciliation reports 4 checked, 4 matched, 0 fixed, 0 problems" width="720">
+
 ## What a susu is
 
 Five traders agree to pay GH₵ 50 every week. Each week one of them receives GH₵ 250. After five weeks, everyone has paid in GH₵ 250 and received GH₵ 250. That's one **cycle**. Nobody earns interest; the value is getting a lump sum early, and the discipline of saving with people you know.
@@ -123,7 +139,7 @@ A payout row (with a fresh UUID reference) is committed **before** the provider 
 - [x] **Week 1:** groups, roles, drafting and starting cycles, the locked schedule
 - [x] **Week 2:** contributions with Mobile Money ([pesewa](https://github.com/WaifaiMT/pesewa): test provider, Paystack test mode, MTN MoMo sandbox), cash, verified webhooks, a **double-entry ledger**
 - [x] **Week 3:** payouts that can't happen twice, refunds, failed and reversed transfers, cash deposits, closing a cycle, **reconciliation** against the provider
-- [ ] **Week 4:** ~~wiki~~ ([done](https://github.com/WaifaiMT/susu/wiki)), screenshots, a walkthrough video
+- [ ] **Week 4:** ~~wiki~~ ([done](https://github.com/WaifaiMT/susu/wiki)), ~~screenshots~~ ([done](#screenshots)), a walkthrough video
 
 Work is tracked in [issues](https://github.com/WaifaiMT/susu/issues).
 
