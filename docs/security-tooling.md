@@ -1,6 +1,13 @@
 # Security tooling
 
-**Status: planned (written 2026-12-03).** Nothing on this page runs in CI yet. Each tool below gets added in its own pull request, and this page is updated as it lands.
+**Status (2026-12-03):** written, and the GitHub settings part is on. The CI steps (Gitleaks, `npm audit`, Semgrep, ZAP), headers and rate limiting are still to do; each gets its own pull request, and this page is updated as it lands.
+
+| Done | What |
+|---|---|
+| ✅ | Private vulnerability reporting (see [SECURITY.md](../SECURITY.md)) |
+| ✅ | Secret scanning + push protection |
+| ✅ | Dependabot alerts + security updates. The first scan found 3 alerts, all dev-only through ESLint (`cross-spawn`, `minimatch`); fixed with `npm audit fix`, `npm audit` now clean |
+| ✅ | CodeQL default setup (Actions, JavaScript/TypeScript). The first scan found one medium alert: CI had no `permissions:` block, so `GITHUB_TOKEN` had default write access. Fixed with `contents: read` |
 
 The [threat model](https://github.com/WaifaiMT/susu/wiki/Threat-Model) covers people trying to cheat a susu: a collector, a treasurer, a member, or someone outside the group. This page covers the other side: **mistakes in the code and its dependencies** that would let any of them in. The goal is that CI catches the common ones on every pull request, so security isn't a one-off review.
 
