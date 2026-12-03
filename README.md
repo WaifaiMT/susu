@@ -140,6 +140,7 @@ A payout row (with a fresh UUID reference) is committed **before** the provider 
 - [x] **Week 2:** contributions with Mobile Money ([pesewa](https://github.com/WaifaiMT/pesewa): test provider, Paystack test mode, MTN MoMo sandbox), cash, verified webhooks, a **double-entry ledger**
 - [x] **Week 3:** payouts that can't happen twice, refunds, failed and reversed transfers, cash deposits, closing a cycle, **reconciliation** against the provider
 - [ ] **Week 4:** ~~wiki~~ ([done](https://github.com/WaifaiMT/susu/wiki)), ~~screenshots~~ ([done](#screenshots)), a walkthrough video
+- [ ] **Security tooling:** dependency and secret scanning, CodeQL + Semgrep with Susu-specific rules, an OWASP ZAP scan in CI, security headers, sign-in rate limiting. Plan: [docs/security-tooling.md](docs/security-tooling.md) · reporting: [SECURITY.md](SECURITY.md)
 
 Work is tracked in [issues](https://github.com/WaifaiMT/susu/issues).
 
