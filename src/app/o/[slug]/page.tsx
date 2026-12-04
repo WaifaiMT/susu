@@ -176,9 +176,9 @@ function DraftCycle({ ctx, slug, view }: { ctx: OrgContext; slug: string; view: 
           {members.map((m, i) => (
             <li key={m.userId} className="flex items-center justify-between gap-3 py-2.5">
               <span className="flex items-center gap-3">
-                <span className="w-6 text-right text-sm tabular-nums text-slate-400">{m.position}</span>
+                <span className="w-6 text-right text-sm tabular-nums text-slate-500">{m.position}</span>
                 <span className="font-medium text-slate-900">
-                  {m.name} {m.userId === ctx.userId && <span className="text-sm font-normal text-slate-400">(you)</span>}
+                  {m.name} {m.userId === ctx.userId && <span className="text-sm font-normal text-slate-500">(you)</span>}
                 </span>
               </span>
               {canManage && (
@@ -292,7 +292,7 @@ async function ActiveCycle({ ctx, slug, view }: { ctx: OrgContext; slug: string;
       <MyPayout slug={slug} ctx={ctx} view={view} all={payoutData.all} myAccount={payoutData.myAccount} />
 
       <Card title="Schedule" description="Fixed when the cycle started. Nobody can change it, including the collector.">
-        <div className="-mx-5 overflow-x-auto">
+        <div className="-mx-5 overflow-x-auto" role="region" aria-label="Payout schedule" tabIndex={0}>
           <table className="w-full min-w-[28rem] text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-slate-500">
               <tr className="border-b border-slate-100">
@@ -308,7 +308,7 @@ async function ActiveCycle({ ctx, slug, view }: { ctx: OrgContext; slug: string;
                   <td className="px-5 py-2.5 tabular-nums text-slate-500">{r.number}</td>
                   <td className="px-5 py-2.5 text-slate-700">{formatDay(r.dueOn)}</td>
                   <td className="px-5 py-2.5 font-medium text-slate-900">
-                    {r.recipientName} {r.recipientUserId === ctx.userId && <span className="font-normal text-slate-400">(you)</span>}
+                    {r.recipientName} {r.recipientUserId === ctx.userId && <span className="font-normal text-slate-500">(you)</span>}
                   </td>
                   <td className="px-5 py-2.5">
                     <Badge tone={STATUS_BADGE[r.status].tone}>

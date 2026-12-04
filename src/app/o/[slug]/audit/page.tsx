@@ -23,7 +23,7 @@ async function Audit({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <Card title="Audit log" description="The last 100 changes in this group, newest first.">
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" role="region" aria-label="Audit log" tabIndex={0}>
         <table className="w-full text-left text-sm">
           <thead className="text-xs uppercase text-slate-500">
             <tr>
@@ -37,12 +37,12 @@ async function Audit({ params }: { params: Promise<{ slug: string }> }) {
             {entries.map((e) => (
               <tr key={e.id}>
                 <td className="whitespace-nowrap py-2 pr-4 text-slate-500">{formatDate(e.createdAt)}</td>
-                <td className="py-2 pr-4">{e.actorName ?? <span className="text-slate-400">System</span>}</td>
+                <td className="py-2 pr-4">{e.actorName ?? <span className="text-slate-500">System</span>}</td>
                 <td className="py-2 pr-4 font-mono text-xs">{e.action}</td>
                 <td className="py-2 text-slate-600">
                   {e.target}
                   {Object.keys(e.metadata).length > 0 && (
-                    <span className="ml-1 font-mono text-xs text-slate-400">{JSON.stringify(e.metadata)}</span>
+                    <span className="ml-1 font-mono text-xs text-slate-500">{JSON.stringify(e.metadata)}</span>
                   )}
                 </td>
               </tr>

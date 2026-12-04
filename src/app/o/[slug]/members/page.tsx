@@ -39,7 +39,7 @@ async function Members({ params }: { params: Promise<{ slug: string }> }) {
               <li key={m.userId} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div>
                   <p className="font-medium text-slate-900">
-                    {m.name} {isMe && <span className="text-sm font-normal text-slate-400">(you)</span>}
+                    {m.name} {isMe && <span className="text-sm font-normal text-slate-500">(you)</span>}
                   </p>
                   <p className="text-sm text-slate-500">{m.email}</p>
                 </div>

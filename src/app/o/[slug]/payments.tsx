@@ -188,7 +188,7 @@ export function RoundPayments({
             title={`Round ${round.number}: ${paidCount} of ${view.members.length} paid`}
             description={`${formatCedis(paidCount * view.cycle.amountPesewas)} of ${formatCedis(view.potPesewas)} collected for ${round.recipientName}. Due ${formatDay(round.dueOn)}.`}
           >
-            <div className="mb-4 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+            <div className="mb-4 h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label={`Round ${round.number} contributions collected`} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
               <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${percent}%` }} />
             </div>
             <ul className="divide-y divide-slate-100">
@@ -197,7 +197,7 @@ export function RoundPayments({
                 return (
                   <li key={m.userId} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
                     <span className="font-medium text-slate-900">
-                      {m.name} {m.userId === ctx.userId && <span className="font-normal text-slate-400">(you)</span>}
+                      {m.name} {m.userId === ctx.userId && <span className="font-normal text-slate-500">(you)</span>}
                     </span>
                     <span className="flex items-center gap-2">
                       {paid ? (

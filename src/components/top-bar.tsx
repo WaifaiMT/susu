@@ -24,7 +24,7 @@ async function UserMenu() {
   const user = await getOptionalUser();
   if (!user) {
     return (
-      <nav className="flex items-center gap-4 text-sm">
+      <nav aria-label="Account" className="flex items-center gap-4 text-sm">
         <Link href="/sign-in" className="text-slate-600 hover:text-slate-900">
           Sign in
         </Link>
@@ -35,11 +35,11 @@ async function UserMenu() {
     );
   }
   return (
-    <nav className="flex items-center gap-4 text-sm">
+    <nav aria-label="Account" className="flex items-center gap-4 text-sm">
       <Link href="/orgs" className="text-slate-600 hover:text-slate-900">
         My groups
       </Link>
-      <span className="hidden text-slate-400 sm:inline">{user.email}</span>
+      <span className="hidden text-slate-500 sm:inline">{user.email}</span>
       <form action={signOut}>
         <button className="text-slate-600 hover:text-slate-900">Sign out</button>
       </form>
