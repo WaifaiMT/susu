@@ -176,7 +176,7 @@ async function Ledger({ params }: { params: Promise<{ slug: string }> }) {
               <li key={t.id} className="py-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="font-medium text-slate-900">{t.memo}</p>
-                  <p className="text-xs text-slate-400">{formatDate(t.createdAt)}</p>
+                  <p className="text-xs text-slate-500">{formatDate(t.createdAt)}</p>
                 </div>
                 <table className="mt-1 w-full text-sm">
                   <tbody>
@@ -184,7 +184,7 @@ async function Ledger({ params }: { params: Promise<{ slug: string }> }) {
                       <tr key={i}>
                         <td className="py-0.5 text-slate-600">
                           {e.name}
-                          {e.member && <span className="text-slate-400"> · {e.member}</span>}
+                          {e.member && <span className="text-slate-500"> · {e.member}</span>}
                         </td>
                         <td className={`py-0.5 text-right tabular-nums ${e.amountPesewas > 0 ? "text-slate-900" : "text-slate-500"}`}>
                           {formatCedis(e.amountPesewas)}

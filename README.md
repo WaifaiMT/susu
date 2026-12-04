@@ -166,6 +166,7 @@ To try a real provider's test environment, set `PAYMENTS_PROVIDER=paystack` with
 
 ```bash
 npm test          # integration tests against a throwaway PostgreSQL database
+npm run test:a11y # axe-core accessibility checks (WCAG 2.2 AA) on every page, desktop + mobile; needs `npx playwright install chromium` once and a seeded DB
 npm run lint
 npm run typecheck
 ```

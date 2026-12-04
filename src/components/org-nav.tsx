@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 export function OrgNav({ links }: { links: { href: string; label: string }[] }) {
   const pathname = usePathname();
   return (
-    <nav className="-mb-px flex gap-6 overflow-x-auto text-sm">
+    <nav aria-label="Group" className="-mb-px flex gap-6 overflow-x-auto text-sm">
       {links.map((link) => {
         const active = pathname === link.href;
         return (

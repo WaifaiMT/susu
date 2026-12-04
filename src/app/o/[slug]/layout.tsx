@@ -9,15 +9,18 @@ export default function OrgLayout({ children, params }: LayoutProps<"/o/[slug]">
   return (
     <>
       <TopBar />
-      <div className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-5xl px-4 pt-6">
-          {/* The slug and membership are request data; the rest of the layout prerenders */}
-          <Suspense fallback={<div className="mb-6 h-7 w-48 animate-pulse rounded bg-slate-100" />}>
-            <OrgHeader params={params} />
-          </Suspense>
+      {/* One <main> holds the group header and the page, so all content sits in a landmark */}
+      <main>
+        <div className="border-b border-slate-200 bg-white">
+          <div className="mx-auto max-w-5xl px-4 pt-6">
+            {/* The slug and membership are request data; the rest of the layout prerenders */}
+            <Suspense fallback={<div className="mb-6 h-7 w-48 animate-pulse rounded bg-slate-100" />}>
+              <OrgHeader params={params} />
+            </Suspense>
+          </div>
         </div>
-      </div>
-      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        <div className="mx-auto max-w-5xl px-4 py-8">{children}</div>
+      </main>
     </>
   );
 }
