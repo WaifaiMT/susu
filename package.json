@@ -40,7 +40,7 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vite": "^8.3.5",
+    "vite": "^8.4.4",
     "vitest": "^5.0.5"
   },
   "description": "Open-source app for running susu (rotating savings) groups in Ghana: a locked payout schedule, roles, audit log, and Mobile Money. Next.js, TypeScript, PostgreSQL.",
